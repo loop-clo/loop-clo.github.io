@@ -787,7 +787,7 @@ body{overflow:hidden;position:relative}
       </div></div>
     <span class="cnt" id="stCnt"></span>
     <div class="edhead">
-      <span class="saved hide-pv" id="savedTag">자동 저장됨</span>
+      <span class="saved hide-pv" id="savedTag" title="편집 내용은 지금 쓰는 컴퓨터의 이 브라우저에만 자동 저장됩니다.&#10;파일이나 깃허브에는 반영되지 않으니, 다른 곳에서 쓰거나 보관하려면 백업 저장을 해 주세요.">이 브라우저에 자동 저장됨</span>
       <button class="eb sm ghost hide-pv" id="jsonOut" title="모든 단계를 파일로 보관합니다. 다른 컴퓨터로 옮길 때도 씁니다.">백업 저장</button>
       <button class="eb sm ghost hide-pv" id="jsonIn" title="보관해 둔 백업 파일로 모든 단계를 바꿉니다.">백업 불러오기</button><input type="file" id="jsonFile" accept=".json" hidden>
       <span class="hd-sep hide-pv"></span>
@@ -1014,7 +1014,7 @@ const stage = () => DATA.stages[cur];
 function saveEdit(){
   if (MODE !== "editor") return;
   try { localStorage.setItem(EDIT_KEY, JSON.stringify(DATA)); } catch(e) {}
-  const t = $("savedTag"); t.textContent = "자동 저장됨 · " + new Date().toLocaleTimeString("ko-KR",{hour:"2-digit",minute:"2-digit"});
+  const t = $("savedTag"); t.textContent = "이 브라우저에 자동 저장됨 · " + new Date().toLocaleTimeString("ko-KR",{hour:"2-digit",minute:"2-digit"});
 }
 function saveProg(){ if (MODE === "player") try { const d = JSON.stringify({cleared:PROG.cleared}); localStorage.setItem(PROG_KEY, JSON.stringify({d, s:sign(d)})); } catch(e) {} }
 function unlocked(i){ return MODE === "editor" || i === 0 || PROG.cleared.includes(DATA.stages[i-1].id); }

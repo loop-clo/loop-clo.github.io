@@ -862,15 +862,16 @@ html.story-pre #resumeOv{visibility:visible}
         <div class="bp-s">도감에 적힌 내용이 파이썬에서는 이렇게 생겼어. 지금 다 이해하지 않아도 괜찮아!</div>
         <div class="bp-code">
 <div class="ln"><span class="kw">class</span> <span class="cl2">Cloud</span>:</div>
-<div class="ln g1"><span class="i1"></span><span class="kw">def</span> <span class="fn">__init__</span>(self):<span class="tag t1">속성 · 태어날 때 정해지는 값</span></div>
-<div class="ln g1"><span class="i2"></span>self.x, self.y = 1, 1</div>
-<div class="ln g1"><span class="i2"></span>self.direction = <span class="st2">"E"</span></div>
-<div class="ln g1"><span class="i2"></span>self.stars = 0</div>
+<div class="ln g1"><span class="i1"></span><span class="kw">def</span> <span class="fn">__init__</span>(self):<span class="tag t1">속성 · 객체가 기억하는 값</span></div>
+<div class="ln g1"><span class="i2"></span>self.x, self.y = 1, 1      <span class="cm2"># 위치: 움직이면 바뀜</span></div>
+<div class="ln g1"><span class="i2"></span>self.direction = <span class="st2">"E"</span>       <span class="cm2"># 방향: 돌면 바뀜</span></div>
+<div class="ln g1"><span class="i2"></span>self.stars = 0             <span class="cm2"># 주운 코딩 스타 수: 주우면 늘어남</span></div>
+<div class="ln g1"><span class="i2"></span>self.disks = 0             <span class="cm2"># 주운 메모리 디스크 수</span></div>
 <div class="ln"> </div>
 <div class="ln g2"><span class="i1"></span><span class="kw">def</span> <span class="fn">go</span>(self):<span class="tag t2">메서드 · 할 수 있는 일</span></div>
-<div class="ln g2"><span class="i2"></span><span class="cm2"># 바라보는 방향으로 한 칸 앞으로</span></div>
+<div class="ln g2"><span class="i2"></span><span class="cm2"># 바라보는 방향으로 한 칸 앞으로 → self.x 또는 self.y가 바뀜</span></div>
 <div class="ln g2"><span class="i1"></span><span class="kw">def</span> <span class="fn">left</span>(self):</div>
-<div class="ln g2"><span class="i2"></span><span class="cm2"># 왼쪽으로 90도 돌기</span></div>
+<div class="ln g2"><span class="i2"></span><span class="cm2"># 왼쪽으로 90도 돌기 → self.direction이 바뀜</span></div>
 <div class="ln g2"><span class="i1"></span><span class="cm2"># back(), right(), pick()도 같은 모양</span></div>
 <div class="ln g2"><span class="i1"></span><span class="kw">def</span> <span class="fn">is_blocked</span>(self):</div>
 <div class="ln g2"><span class="i2"></span><span class="cm2"># 앞이 벽돌이나 벽으로 막혔으면 True, 아니면 False를 돌려줌</span></div>
@@ -1815,6 +1816,12 @@ document.querySelectorAll(".chip[data-tip]").forEach(b => {
 
 /* ---------- 도감: 클로가 앞으로 걸어오는 모습 ---------- */
 { let k = 0; setInterval(() => { const im = document.getElementById("dexWalk"); if (im && $("dex").classList.contains("open")) im.src = FR.S[k = 1 - k]; }, 320); }
+
+/* ---------- 구름족 도감을 열면 클래스 설계도도 함께 (닫을 때도 함께) ---------- */
+document.querySelector(".dex-b").addEventListener("click", () => $("bp").classList.add("open"));
+{ let busy = false;
+  const link = (a, b) => new MutationObserver(() => { if (busy || a.classList.contains("open") || !b.classList.contains("open")) return; busy = true; b.classList.remove("open"); busy = false; }).observe(a, {attributes:true, attributeFilter:["class"]});
+  link($("dex"), $("bp")); link($("bp"), $("dex")); }
 
 /* ---------- 시작 이야기 ---------- */
 const STORY = [
